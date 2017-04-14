@@ -1,4 +1,4 @@
 Welcome to the spectrum wiki!
 
-- [How It Works]
-- [Usage]
+- [[How It Works|HowItWorks]]
+- [[Usage|Usage]]
