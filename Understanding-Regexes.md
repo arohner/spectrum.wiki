@@ -23,3 +23,11 @@ When conforming a regex, i.e. (re-conform s data) `re-conform` repeatedly calls 
 
 `(derivative s 3)` will return `(cat- [keyword?])`, with an internal field called `:return` containing the value `[3]`. `s**` will return `(cat- [])` with `:return [3 :foo]`
 
+## non-regexes implementing p/Regex
+
+Why do non-regex spects such as `Pred` implement p/Regex? To simplify conforming. `(derivative (pred int?) (value 3))` => `accept`. 
+
+## reject vs. invalid
+
+Q: What is the point of `reject`?
+A: Reject is used in regex contexts to say "this particular step doesn't work, but that doesn't mean the whole regex is invalid". Consider `(derivative (alt int? keyword?) (value :foo))`. `alt` will call `derivative` on each possibility in turn. `(dx int? :foo)` will return `reject`, but `(dx keyword? :foo)` will return `(accept :foo)`, and the matching will continue.
