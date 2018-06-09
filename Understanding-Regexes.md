@@ -21,5 +21,5 @@ When conforming a regex, i.e. (re-conform s data) `re-conform` repeatedly calls 
   s**)
 ```
 
-given ``, (derivative s 3) will return (cat- [keyword?]), with an internal field called `:return` containing the value `[3]`. `s**` will return (cat- []) with `:return [3 :foo]`
+`(derivative s 3)` will return `(cat- [keyword?])`, with an internal field called `:return` containing the value `[3]`. `s**` will return `(cat- [])` with `:return [3 :foo]`
 
